@@ -1,0 +1,6 @@
+services:
+  app:
+    build: .
+    image: facts-beneath-the-crisis
+    ports:
+      - "5007:5007"

@@ -95,3 +95,24 @@ scripts/export_preview.py  data files for the serverless preview
 frontend/                  React page
 tests/                     API and ranking tests
 ```
+
+## Run it with Docker
+
+With Docker Desktop running:
+
+```bash
+docker compose up --build
+```
+
+Then open http://localhost:5007. The first build downloads PyTorch and the ColBERT model and
+compiles the search code, so it takes a while. The container starts ready to search.
+
+## Tests and deployment
+
+`.github/workflows/deploy.yml` runs on GitHub Actions for every push to `main` and every pull
+request. It builds the Docker image, runs the tests inside it, starts the app and makes a real
+search. If all of that passes on `main`, it updates the GitHub Pages site. In the repo's
+Settings > Pages, the source must be set to "GitHub Actions".
+
+GitHub Pages can't run Python, so the online site shows ColBERT results saved by
+`scripts/export_preview.py` for the listed questions and a keyword search for anything else.

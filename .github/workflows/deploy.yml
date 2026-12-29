@@ -1,0 +1,63 @@
+name: Test and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Build the Docker image
+        run: docker compose build
+
+      - name: Run the tests inside it
+        run: docker compose run --rm app python -m pytest -q
+
+      - name: Start the app and try a real search
+        run: |
+          docker compose up --detach --wait --wait-timeout 180
+          curl --fail --silent --show-error http://localhost:5007/ | grep "Facts Beneath the Crisis"
+          curl --fail --silent --show-error http://localhost:5007/search \
+            --json '{"query": "What roads are closed?", "limit": 3, "events": ["CrisisFACTS-004"]}' \
+            | python3 -c "import json, sys; found = json.load(sys.stdin)['results']; print(*[r['content'] for r in found], sep='\n'); assert len(found) == 3"
+
+      - name: Show the app's log if something failed
+        if: failure()
+        run: docker compose logs
+
+      # GitHub Pages can't run Python, so the site gets ColBERT results saved from the app.
+      - name: Make the GitHub Pages site
+        run: |
+          docker compose exec -T app python scripts/export_preview.py site/data
+          docker compose cp app:/app/site ./site
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v4
