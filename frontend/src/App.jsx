@@ -165,7 +165,7 @@ export default function App() {
             ))}
           </p>
           {preview && !busy && !problem && found?.method === 'keyword' && (
-            <p className="note">This shared preview uses a keyword search for your own wording and for all four events together. Questions from one event’s list show the real ColBERT ranking, and the full app uses ColBERT for everything.</p>
+            <p className="note">Your own wording, and searches across all four events, use a simple keyword search here. Questions listed for one event show saved ColBERT rankings.</p>
           )}
           {!problem && !busy && !shown.length && <p className="note">Nothing matched. Try other words, or turn off a source filter.</p>}
           {!problem && (
