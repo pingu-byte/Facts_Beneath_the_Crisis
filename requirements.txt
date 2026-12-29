@@ -1,0 +1,17 @@
+# The versions the team's notebook ran with. RAGatouille breaks on newer transformers and
+# langchain releases, so keep these pins together. Python 3.12 or older.
+ragatouille==0.0.8.post4
+colbert-ai==0.2.19
+transformers==4.46.3
+sentence-transformers==2.7.0
+langchain==0.3.8
+langchain-core==0.3.21
+llama-index==0.12.1
+faiss-cpu==1.9.0.post1
+torch==2.5.1
+numpy==1.26.4
+setuptools<81
+flask==3.1.0
+pandas==2.2.3
+pyarrow==18.1.0
+pytest==8.3.4
