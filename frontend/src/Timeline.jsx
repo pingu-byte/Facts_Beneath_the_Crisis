@@ -21,7 +21,11 @@ export default function Timeline({ event, sources, results, day, onDay }) {
   return (
     <section className="band beneath" aria-labelledby="timeline">
       <h2 id="timeline">When the answers were posted</h2>
-      <p className="key">Up: your results. Down: everything recorded that day. Pick a day to read only its results.</p>
+     <p className="key">
+      Up: your results.<br />
+      Down: everything recorded that day.<br />
+      Pick a day to read only its results.
+    </p>
       <div className="scroll">
         <div className="days" style={{ gridTemplateColumns: `repeat(${days.length}, minmax(44px, 1fr))` }}>
           {days.map((d) => {

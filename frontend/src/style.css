@@ -32,6 +32,8 @@ nav a{text-decoration:none;padding:10px 0;font-size:16px}nav a:hover{text-decora
 form{position:relative;margin-top:clamp(12px,3svh,32px);max-width:1000px}
 form label{font-size:16px;opacity:.85}
 #query{display:block;width:100%;background:none;border:0;border-bottom:1px solid var(--glow);border-radius:0;padding:6px 62px 12px 0;font-size:clamp(24px,4.8vw,62px);line-height:1.2;outline-offset:8px}
+#query{color:#9fb3b8}
+#query:focus{color:var(--glow)}
 #query::placeholder{color:inherit;opacity:.5}
 form button{position:absolute;right:0;bottom:10px;width:50px;height:50px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--glow);color:var(--deep);transition:transform .2s}
 form button:hover{transform:translateX(4px)}
@@ -88,3 +90,12 @@ dt{font-weight:700;font-size:20px;margin-bottom:4px}
 @media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.figures,.facts{grid-template-columns:minmax(0,1fr)}.events{display:flex;overflow-x:auto;margin-inline:-20px;padding-inline:20px;scroll-snap-type:x proximity}.events button{flex:0 0 172px;scroll-snap-align:center}}
 @media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.result{grid-template-columns:40px minmax(0,1fr)}.text{font-size:18px}.bar{grid-template-columns:minmax(0,1fr) auto}.bar div{grid-column:1/-1;grid-row:2}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* Easier reading below the opening screen */
+h2,h3,#query,.events b,.rank{font-family:"Instrument Sans",system-ui,sans-serif;font-weight:600;letter-spacing:-.015em}
+h2{font-size:clamp(28px,3.4vw,44px);line-height:1.12}
+h3{font-size:22px;line-height:1.25}
+#query{font-size:clamp(19px,3.4vw,44px);font-weight:500}
+.events b{font-size:18px;line-height:1.25}
+.events button{opacity:.85}
+.rank{font-size:20px;line-height:1.4}
+.days b,.down i{font-size:15px}

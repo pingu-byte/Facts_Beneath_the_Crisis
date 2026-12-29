@@ -57,8 +57,8 @@ export default function Project({ about }) {
       </section>
 
       <footer className="band sign" id="team">
-        <h2>The team</h2>
-        <ul className="team">{TEAM.map((name) => <li key={name}>{name}</li>)}</ul>
+        <h2>Author</h2>
+        <p className="team">Hannah Kim</p>
         <p>Data: <a href="https://github.com/crisisfacts/utilities">CrisisFACTS utilities</a> (MIT license), from the <a href="https://crisisfacts.github.io">TREC CrisisFACTS track</a>. Search: <a href="https://github.com/AnswerDotAI/RAGatouille">RAGatouille</a> with <a href="https://huggingface.co/colbert-ir/colbertv2.0">ColBERTv2</a>.</p>
       </footer>
     </>

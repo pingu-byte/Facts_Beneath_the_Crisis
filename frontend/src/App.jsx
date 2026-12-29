@@ -46,7 +46,7 @@ export default function App() {
   const [draft, setDraft] = useState(START.query);
   const [query, setQuery] = useState(START.query);
   const [sources, setSources] = useState([]);
-  const [limit, setLimit] = useState(25);
+  const [limit, setLimit] = useState(10);
   const [found, setFound] = useState(null);
   const [busy, setBusy] = useState(true);
   const [problem, setProblem] = useState('');
